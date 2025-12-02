@@ -1,0 +1,14 @@
+services:
+  servicespostgres:
+    image: postgres:15
+    container_name: postgres_container
+    restart: always
+    env_file:
+      - ./.env
+    ports:
+      - 5430:${POSTGRES_PORT}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes: 
+  postgres_data:
